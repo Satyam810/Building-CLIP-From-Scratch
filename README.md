@@ -10,6 +10,13 @@
   Built from first principles — custom ViT, masked Transformer text encoder, InfoNCE / SigLIP / Triplet objectives, and full scaling benchmarks.
 </p>
 
+<p align="center">
+  <strong>Companion Article:</strong>
+  <a href="https://medium.com/@satyamvatsa810/building-clip-from-scratch-with-pytorch-a-step-by-step-guide-to-vision-language-models-56adba1c4112">
+    Building CLIP from Scratch with PyTorch: A Step-by-Step Guide to Vision-Language Models (Medium)
+  </a>
+</p>
+
 <!-- Badges -->
 <p align="center">
   <a href="https://pytorch.org/"><img src="https://img.shields.io/badge/PyTorch-2.0%2B-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" alt="PyTorch"/></a>
