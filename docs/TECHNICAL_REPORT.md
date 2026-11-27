@@ -53,9 +53,9 @@ or interactively in Google Colab via `notebooks/CLIP_Research_Experiments.ipynb`
 ### 4.1 Model Scaling & Ablation (FashionMNIST, InfoNCE)
 | Model | Parameters | Top-1 Acc (%) | Top-5 Acc (%) | R@1 (%) | Training Time (s) |
 |-------|------------|---------------|---------------|---------|-------------------|
-| `tiny` | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
-| `small` | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
-| `base` | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
+| `tiny` | 65,453 | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
+| `small` | 339,250 | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
+| `base` | 2,451,842 | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
 
 ### 4.2 Contrastive Loss Comparison (FashionMNIST, `small`)
 | Loss Function | Top-1 Acc (%) | Top-5 Acc (%) | Final Train Loss |

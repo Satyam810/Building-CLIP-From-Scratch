@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" width="900" height="320">
+  <defs>
+    <linearGradient id="bg-grad-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eff6ff"/>
+    </linearGradient>
+    <linearGradient id="accent-l" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <linearGradient id="flow-grad-l" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#8B5CF6" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0.9"/>
+    </linearGradient>
+    <!-- Animated dot along path -->
+    <filter id="glow-l">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="320" rx="16" fill="url(#bg-grad-l)"/>
+
+  <!-- Subtle grid pattern -->
+  <g opacity="0.06" stroke="#3B82F6" stroke-width="0.5">
+    <line x1="0" y1="80" x2="900" y2="80"/><line x1="0" y1="160" x2="900" y2="160"/>
+    <line x1="0" y1="240" x2="900" y2="240"/>
+    <line x1="180" y1="0" x2="180" y2="320"/><line x1="360" y1="0" x2="360" y2="320"/>
+    <line x1="540" y1="0" x2="540" y2="320"/><line x1="720" y1="0" x2="720" y2="320"/>
+  </g>
+
+  <!-- Left: Image patches animation -->
+  <g transform="translate(80, 100)">
+    <!-- 2x2 patch grid representing image -->
+    <rect x="0" y="0" width="38" height="38" rx="4" fill="#3B82F6" opacity="0.15" stroke="#3B82F6" stroke-width="1.5"/>
+    <rect x="42" y="0" width="38" height="38" rx="4" fill="#3B82F6" opacity="0.25" stroke="#3B82F6" stroke-width="1.5"/>
+    <rect x="0" y="42" width="38" height="38" rx="4" fill="#3B82F6" opacity="0.35" stroke="#3B82F6" stroke-width="1.5"/>
+    <rect x="42" y="42" width="38" height="38" rx="4" fill="#3B82F6" opacity="0.2" stroke="#3B82F6" stroke-width="1.5"/>
+
+    <!-- Animated patches flying toward center -->
+    <rect width="14" height="14" rx="2" fill="#3B82F6" opacity="0.8">
+      <animateTransform attributeName="transform" type="translate" values="10,20; 280,55; 10,20" dur="6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.8;0.3;0.8" dur="6s" repeatCount="indefinite"/>
+    </rect>
+    <rect width="14" height="14" rx="2" fill="#3B82F6" opacity="0.6">
+      <animateTransform attributeName="transform" type="translate" values="50,50; 280,55; 50,50" dur="6s" begin="0.5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.6;0.2;0.6" dur="6s" begin="0.5s" repeatCount="indefinite"/>
+    </rect>
+    <rect width="14" height="14" rx="2" fill="#3B82F6" opacity="0.7">
+      <animateTransform attributeName="transform" type="translate" values="30,60; 280,55; 30,60" dur="6s" begin="1s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.7;0.25;0.7" dur="6s" begin="1s" repeatCount="indefinite"/>
+    </rect>
+
+    <text x="38" y="105" text-anchor="middle" fill="#475569" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="500">image patches</text>
+  </g>
+
+  <!-- Right: Text tokens animation -->
+  <g transform="translate(680, 100)">
+    <!-- Token boxes -->
+    <rect x="0" y="0" width="32" height="22" rx="4" fill="#8B5CF6" opacity="0.2" stroke="#8B5CF6" stroke-width="1.5"/>
+    <text x="16" y="15" text-anchor="middle" fill="#8B5CF6" font-family="ui-monospace, monospace" font-size="9" font-weight="600">a</text>
+    <rect x="36" y="0" width="32" height="22" rx="4" fill="#8B5CF6" opacity="0.3" stroke="#8B5CF6" stroke-width="1.5"/>
+    <text x="52" y="15" text-anchor="middle" fill="#8B5CF6" font-family="ui-monospace, monospace" font-size="9" font-weight="600">cat</text>
+    <rect x="72" y="0" width="32" height="22" rx="4" fill="#8B5CF6" opacity="0.2" stroke="#8B5CF6" stroke-width="1.5"/>
+    <text x="88" y="15" text-anchor="middle" fill="#8B5CF6" font-family="ui-monospace, monospace" font-size="9" font-weight="600">on</text>
+
+    <rect x="0" y="28" width="32" height="22" rx="4" fill="#8B5CF6" opacity="0.25" stroke="#8B5CF6" stroke-width="1.5"/>
+    <text x="16" y="43" text-anchor="middle" fill="#8B5CF6" font-family="ui-monospace, monospace" font-size="9" font-weight="600">the</text>
+    <rect x="36" y="28" width="32" height="22" rx="4" fill="#8B5CF6" opacity="0.35" stroke="#8B5CF6" stroke-width="1.5"/>
+    <text x="52" y="43" text-anchor="middle" fill="#8B5CF6" font-family="ui-monospace, monospace" font-size="9" font-weight="600">mat</text>
+    <rect x="72" y="28" width="32" height="22" rx="4" fill="#8B5CF6" opacity="0.15" stroke="#8B5CF6" stroke-width="1.5"/>
+    <text x="88" y="43" text-anchor="middle" fill="#8B5CF6" font-family="ui-monospace, monospace" font-size="8" font-weight="600">EOT</text>
+
+    <!-- Animated tokens flying toward center -->
+    <rect width="14" height="10" rx="2" fill="#8B5CF6" opacity="0.8">
+      <animateTransform attributeName="transform" type="translate" values="50,10; -230,55; 50,10" dur="6s" begin="0.3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.8;0.3;0.8" dur="6s" begin="0.3s" repeatCount="indefinite"/>
+    </rect>
+    <rect width="14" height="10" rx="2" fill="#8B5CF6" opacity="0.6">
+      <animateTransform attributeName="transform" type="translate" values="20,35; -230,55; 20,35" dur="6s" begin="0.8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.6;0.2;0.6" dur="6s" begin="0.8s" repeatCount="indefinite"/>
+    </rect>
+    <rect width="14" height="10" rx="2" fill="#8B5CF6" opacity="0.7">
+      <animateTransform attributeName="transform" type="translate" values="80,30; -230,55; 80,30" dur="6s" begin="1.3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.7;0.25;0.7" dur="6s" begin="1.3s" repeatCount="indefinite"/>
+    </rect>
+
+    <text x="52" y="75" text-anchor="middle" fill="#6b7280" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="500">text tokens</text>
+  </g>
+
+  <!-- Center: Shared embedding space -->
+  <g transform="translate(450, 160)">
+    <!-- Pulsing circle for embedding space -->
+    <circle cx="0" cy="0" r="40" fill="none" stroke="url(#accent-l)" stroke-width="2" opacity="0.3">
+      <animate attributeName="r" values="38;44;38" dur="3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.3;0.15;0.3" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="0" cy="0" r="30" fill="none" stroke="url(#accent-l)" stroke-width="1.5" opacity="0.5">
+      <animate attributeName="r" values="28;33;28" dur="3s" begin="0.5s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Alignment dots appearing -->
+    <circle cx="-8" cy="-5" r="3" fill="#3B82F6">
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="-6" cy="-3" r="3" fill="#8B5CF6">
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="4s" begin="0.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="8" cy="8" r="3" fill="#3B82F6">
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="4s" begin="1s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="10" cy="10" r="3" fill="#8B5CF6">
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="4s" begin="1.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="-12" cy="12" r="3" fill="#3B82F6">
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="4s" begin="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="-10" cy="14" r="3" fill="#8B5CF6">
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="4s" begin="2.2s" repeatCount="indefinite"/>
+    </circle>
+
+    <text x="0" y="60" text-anchor="middle" fill="#6b7280" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="500">shared space</text>
+  </g>
+
+  <!-- Flow arrows: image side -->
+  <line x1="210" y1="155" x2="400" y2="158" stroke="#3B82F6" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.4">
+    <animate attributeName="stroke-dashoffset" values="20;0" dur="2s" repeatCount="indefinite"/>
+  </line>
+  <!-- Flow arrows: text side -->
+  <line x1="690" y1="155" x2="500" y2="158" stroke="#8B5CF6" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.4">
+    <animate attributeName="stroke-dashoffset" values="20;0" dur="2s" repeatCount="indefinite"/>
+  </line>
+
+  <!-- Title -->
+  <text x="450" y="48" text-anchor="middle" fill="#0f172a" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="30" font-weight="700" letter-spacing="-0.5">Building CLIP from Scratch</text>
+
+  <!-- Subtitle -->
+  <text x="450" y="76" text-anchor="middle" fill="#64748b" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="14" font-weight="400">A from-scratch PyTorch implementation of vision-language contrastive learning</text>
+
+  <!-- Bottom tags -->
+  <g transform="translate(450, 290)">
+    <rect x="-195" y="-12" width="80" height="24" rx="12" fill="#3B82F6" opacity="0.1"/>
+    <text x="-155" y="4" text-anchor="middle" fill="#3B82F6" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600">Custom ViT</text>
+    <rect x="-105" y="-12" width="90" height="24" rx="12" fill="#8B5CF6" opacity="0.1"/>
+    <text x="-60" y="4" text-anchor="middle" fill="#8B5CF6" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600">3 Loss Fns</text>
+    <rect x="-5" y="-12" width="94" height="24" rx="12" fill="#3B82F6" opacity="0.1"/>
+    <text x="42" y="4" text-anchor="middle" fill="#3B82F6" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600">Zero-Shot</text>
+    <rect x="99" y="-12" width="96" height="24" rx="12" fill="#8B5CF6" opacity="0.1"/>
+    <text x="147" y="4" text-anchor="middle" fill="#8B5CF6" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600">5 Presets</text>
+  </g>
+</svg>

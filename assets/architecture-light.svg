@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" width="920" height="500">
+  <defs>
+    <linearGradient id="img-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0.03"/>
+    </linearGradient>
+    <linearGradient id="txt-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.03"/>
+    </linearGradient>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3B82F6"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8B5CF6"/>
+    </marker>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect width="920" height="500" rx="12" fill="#fafbff"/>
+
+  <!-- ===== IMAGE ENCODER PATH (top) ===== -->
+  <g>
+    <!-- Background lane -->
+    <rect x="20" y="30" width="880" height="190" rx="10" fill="url(#img-grad)" stroke="#3B82F6" stroke-width="1" stroke-opacity="0.2"/>
+    <text x="40" y="55" fill="#3B82F6" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700" opacity="0.6">IMAGE ENCODER</text>
+
+    <!-- Image box -->
+    <rect x="45" y="80" width="80" height="80" rx="6" fill="#fff" stroke="#3B82F6" stroke-width="1.5"/>
+    <text x="85" y="118" text-anchor="middle" fill="#1e293b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600">Image</text>
+    <text x="85" y="135" text-anchor="middle" fill="#64748b" font-family="ui-monospace, monospace" font-size="9">(B,C,H,W)</text>
+    <!-- Animated data dot -->
+    <circle r="4" fill="#3B82F6" opacity="0.8">
+      <animateMotion dur="4s" repeatCount="indefinite" path="M 125,120 L 215,120 L 335,120 L 475,120 L 605,120 L 735,120 L 830,120" begin="0s"/>
+      <animate attributeName="opacity" values="0.9;0.4;0.9" dur="4s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Arrow -->
+    <line x1="130" y1="120" x2="155" y2="120" stroke="#3B82F6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+    <!-- Conv2d Patchify -->
+    <rect x="162" y="90" width="100" height="60" rx="6" fill="#fff" stroke="#3B82F6" stroke-width="1.5"/>
+    <text x="212" y="113" text-anchor="middle" fill="#1e293b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="600">Conv2d Patchify</text>
+    <text x="212" y="130" text-anchor="middle" fill="#64748b" font-family="ui-monospace, monospace" font-size="8">(B, N_p, W_v)</text>
+    <text x="212" y="143" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="7">k=patch, s=patch</text>
+
+    <line x1="267" y1="120" x2="292" y2="120" stroke="#3B82F6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+    <!-- [CLS] + PE -->
+    <rect x="299" y="90" width="90" height="60" rx="6" fill="#fff" stroke="#3B82F6" stroke-width="1.5"/>
+    <text x="344" y="110" text-anchor="middle" fill="#1e293b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="600">[CLS] + PE</text>
+    <text x="344" y="127" text-anchor="middle" fill="#64748b" font-family="ui-monospace, monospace" font-size="8">(B, N_p+1, W_v)</text>
+    <text x="344" y="140" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="7">sinusoidal</text>
+
+    <line x1="394" y1="120" x2="419" y2="120" stroke="#3B82F6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+    <!-- Transformer x L_v -->
+    <rect x="426" y="82" width="110" height="76" rx="6" fill="#eff6ff" stroke="#3B82F6" stroke-width="2"/>
+    <text x="481" y="108" text-anchor="middle" fill="#1e293b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700">Pre-LN</text>
+    <text x="481" y="123" text-anchor="middle" fill="#1e293b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700">Transformer</text>
+    <text x="481" y="143" text-anchor="middle" fill="#3B82F6" font-family="ui-monospace, monospace" font-size="9" font-weight="600">× L_v layers</text>
+
+    <line x1="541" y1="120" x2="566" y2="120" stroke="#3B82F6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+    <!-- Extract [CLS] + LN -->
+    <rect x="573" y="90" width="100" height="60" rx="6" fill="#fff" stroke="#3B82F6" stroke-width="1.5"/>
+    <text x="623" y="113" text-anchor="middle" fill="#1e293b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="600">[CLS] + LN</text>
+    <text x="623" y="130" text-anchor="middle" fill="#64748b" font-family="ui-monospace, monospace" font-size="8">(B, W_v)</text>
+
+    <line x1="678" y1="120" x2="703" y2="120" stroke="#3B82F6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+    <!-- Proj + L2 -->
+    <rect x="710" y="90" width="95" height="60" rx="6" fill="#fff" stroke="#3B82F6" stroke-width="1.5"/>
+    <text x="757" y="110" text-anchor="middle" fill="#1e293b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="600">Linear + L2</text>
+    <text x="757" y="127" text-anchor="middle" fill="#3B82F6" font-family="ui-monospace, monospace" font-size="9" font-weight="600">(B, D)</text>
+    <text x="757" y="140" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="7">I_e = image emb</text>
+  </g>
+
+  <!-- ===== TEXT ENCODER PATH (bottom) ===== -->
+  <g>
+    <rect x="20" y="240" width="880" height="190" rx="10" fill="url(#txt-grad)" stroke="#8B5CF6" stroke-width="1" stroke-opacity="0.2"/>
+    <text x="40" y="265" fill="#8B5CF6" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700" opacity="0.6">TEXT ENCODER</text>
+
+    <!-- Caption -->
+    <rect x="45" y="290" width="80" height="80" rx="6" fill="#fff" stroke="#8B5CF6" stroke-width="1.5"/>
+    <text x="85" y="328" text-anchor="middle" fill="#1e293b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600">Caption</text>
+    <text x="85" y="345" text-anchor="middle" fill="#64748b" font-family="ui-monospace, monospace" font-size="9">string</text>
+    <circle r="4" fill="#8B5CF6" opacity="0.8">
+      <animateMotion dur="4s" repeatCount="indefinite" path="M 125,330 L 215,330 L 335,330 L 475,330 L 605,330 L 735,330 L 830,330" begin="0.5s"/>
+      <animate attributeName="opacity" values="0.9;0.4;0.9" dur="4s" begin="0.5s" repeatCount="indefinite"/>
+    </circle>
+
+    <line x1="130" y1="330" x2="155" y2="330" stroke="#8B5CF6" stroke-width="1.5" marker-end="url(#arrow-purple)"/>
+
+    <!-- Byte Tokenizer -->
+    <rect x="162" y="300" width="100" height="60" rx="6" fill="#fff" stroke="#8B5CF6" stroke-width="1.5"/>
+    <text x="212" y="320" text-anchor="middle" fill="#1e293b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="600">UTF-8 Tokenizer</text>
+    <text x="212" y="337" text-anchor="middle" fill="#64748b" font-family="ui-monospace, monospace" font-size="8">[SOT]...[EOT][PAD]</text>
+    <text x="212" y="350" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="7">vocab=256</text>
+
+    <line x1="267" y1="330" x2="292" y2="330" stroke="#8B5CF6" stroke-width="1.5" marker-end="url(#arrow-purple)"/>
+
+    <!-- Embed + PE -->
+    <rect x="299" y="300" width="90" height="60" rx="6" fill="#fff" stroke="#8B5CF6" stroke-width="1.5"/>
+    <text x="344" y="320" text-anchor="middle" fill="#1e293b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="600">Embed + PE</text>
+    <text x="344" y="337" text-anchor="middle" fill="#64748b" font-family="ui-monospace, monospace" font-size="8">(B, seq, W_t)</text>
+    <text x="344" y="350" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="7">sinusoidal</text>
+
+    <line x1="394" y1="330" x2="419" y2="330" stroke="#8B5CF6" stroke-width="1.5" marker-end="url(#arrow-purple)"/>
+
+    <!-- Masked Transformer -->
+    <rect x="426" y="292" width="110" height="76" rx="6" fill="#f5f3ff" stroke="#8B5CF6" stroke-width="2"/>
+    <text x="481" y="318" text-anchor="middle" fill="#1e293b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700">Masked</text>
+    <text x="481" y="333" text-anchor="middle" fill="#1e293b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700">Transformer</text>
+    <text x="481" y="353" text-anchor="middle" fill="#8B5CF6" font-family="ui-monospace, monospace" font-size="9" font-weight="600">× L_t layers</text>
+
+    <line x1="541" y1="330" x2="566" y2="330" stroke="#8B5CF6" stroke-width="1.5" marker-end="url(#arrow-purple)"/>
+
+    <!-- [EOT] + LN -->
+    <rect x="573" y="300" width="100" height="60" rx="6" fill="#fff" stroke="#8B5CF6" stroke-width="1.5"/>
+    <text x="623" y="323" text-anchor="middle" fill="#1e293b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="600">[EOT] + LN</text>
+    <text x="623" y="340" text-anchor="middle" fill="#64748b" font-family="ui-monospace, monospace" font-size="8">(B, W_t)</text>
+
+    <line x1="678" y1="330" x2="703" y2="330" stroke="#8B5CF6" stroke-width="1.5" marker-end="url(#arrow-purple)"/>
+
+    <!-- Proj + L2 -->
+    <rect x="710" y="300" width="95" height="60" rx="6" fill="#fff" stroke="#8B5CF6" stroke-width="1.5"/>
+    <text x="757" y="320" text-anchor="middle" fill="#1e293b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="600">Linear + L2</text>
+    <text x="757" y="337" text-anchor="middle" fill="#8B5CF6" font-family="ui-monospace, monospace" font-size="9" font-weight="600">(B, D)</text>
+    <text x="757" y="350" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="7">T_e = text emb</text>
+  </g>
+
+  <!-- ===== CONVERGENCE: Similarity Matrix ===== -->
+  <g transform="translate(810, 220)">
+    <!-- Arrows converging -->
+    <line x1="-40" y1="-75" x2="20" y2="-20" stroke="#3B82F6" stroke-width="2" marker-end="url(#arrow-blue)" opacity="0.6"/>
+    <line x1="-40" y1="75" x2="20" y2="20" stroke="#8B5CF6" stroke-width="2" marker-end="url(#arrow-purple)" opacity="0.6"/>
+
+    <!-- Similarity matrix box -->
+    <rect x="20" y="-35" width="70" height="70" rx="8" fill="#fff" stroke="#64748b" stroke-width="1.5"/>
+    <text x="55" y="-15" text-anchor="middle" fill="#1e293b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="8" font-weight="700">B × B</text>
+    <text x="55" y="-2" text-anchor="middle" fill="#64748b" font-family="ui-monospace, monospace" font-size="7">I_e @ T_e.T</text>
+
+    <!-- Mini diagonal animation -->
+    <rect x="30" y="8" width="8" height="8" rx="1" fill="#3B82F6" opacity="0.3">
+      <animate attributeName="opacity" values="0.3;0.9;0.3" dur="3s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="40" y="16" width="8" height="8" rx="1" fill="#3B82F6" opacity="0.3">
+      <animate attributeName="opacity" values="0.3;0.9;0.3" dur="3s" begin="0.4s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="50" y="24" width="8" height="8" rx="1" fill="#3B82F6" opacity="0.3">
+      <animate attributeName="opacity" values="0.3;0.9;0.3" dur="3s" begin="0.8s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="60" y="8" width="8" height="8" rx="1" fill="#94a3b8" opacity="0.1"/>
+    <rect x="70" y="16" width="8" height="8" rx="1" fill="#94a3b8" opacity="0.1"/>
+    <rect x="30" y="24" width="8" height="8" rx="1" fill="#94a3b8" opacity="0.1"/>
+
+    <text x="55" y="52" text-anchor="middle" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="8" font-weight="600">Contrastive Loss</text>
+  </g>
+
+  <!-- Footer legend -->
+  <g transform="translate(460, 475)">
+    <circle cx="-120" cy="0" r="4" fill="#3B82F6"/>
+    <text x="-110" y="4" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">Vision path</text>
+    <circle cx="-30" cy="0" r="4" fill="#8B5CF6"/>
+    <text x="-20" y="4" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">Language path</text>
+    <circle cx="70" cy="0" r="4" fill="#64748b"/>
+    <text x="80" y="4" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">Joint space</text>
+  </g>
+</svg>

@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="sm-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="400" rx="12" fill="url(#sm-bg)"/>
+
+  <text x="200" y="30" text-anchor="middle" fill="#0f172a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">Contrastive Learning: Similarity Matrix</text>
+  <text x="200" y="48" text-anchor="middle" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">Diagonal pairs align during training</text>
+
+  <!-- Axis labels -->
+  <text x="200" y="72" text-anchor="middle" fill="#3B82F6" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="600">Text Embeddings →</text>
+  <g transform="translate(52, 240) rotate(-90)">
+    <text x="0" y="0" text-anchor="middle" fill="#8B5CF6" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="600">Image Embeddings →</text>
+  </g>
+
+  <!-- 6x6 Grid -->
+  <g transform="translate(80, 85)">
+    <!-- Row/Col labels -->
+    <g fill="#94a3b8" font-family="ui-monospace, monospace" font-size="8" text-anchor="middle">
+      <text x="25" y="-5">I₀</text><text x="75" y="-5">I₁</text><text x="125" y="-5">I₂</text>
+      <text x="175" y="-5">I₃</text><text x="225" y="-5">I₄</text><text x="275" y="-5">I₅</text>
+      <text x="-10" y="30">T₀</text><text x="-10" y="80">T₁</text><text x="-10" y="130">T₂</text>
+      <text x="-10" y="180">T₃</text><text x="-10" y="230">T₄</text><text x="-10" y="280">T₅</text>
+    </g>
+
+    <!-- Grid cells: off-diagonal (stay dim) -->
+    <!-- Row 0 off-diag -->
+    <rect x="50" y="5" width="45" height="45" rx="4" fill="#e2e8f0" opacity="0.4"/>
+    <rect x="100" y="5" width="45" height="45" rx="4" fill="#e2e8f0" opacity="0.3"/>
+    <rect x="150" y="5" width="45" height="45" rx="4" fill="#e2e8f0" opacity="0.4"/>
+    <rect x="200" y="5" width="45" height="45" rx="4" fill="#e2e8f0" opacity="0.3"/>
+    <rect x="250" y="5" width="45" height="45" rx="4" fill="#e2e8f0" opacity="0.35"/>
+    <!-- Row 1 off-diag -->
+    <rect x="0" y="55" width="45" height="45" rx="4" fill="#e2e8f0" opacity="0.3"/>
+    <rect x="100" y="55" width="45" height="45" rx="4" fill="#e2e8f0" opacity="0.4"/>
+    <rect x="150" y="55" width="45" height="45" rx="4" fill="#e2e8f0" opacity="0.3"/>
+    <rect x="200" y="55" width="45" height="45" rx="4" fill="#e2e8f0" opacity="0.35"/>
+    <rect x="250" y="55" width="45" height="45" rx="4" fill="#e2e8f0" opacity="0.4"/>
+    <!-- Row 2 off-diag -->
+    <rect x="0" y="105" width="45" height="45" rx="4" fill="#e2e8f0" opacity="0.4"/>
+    <rect x="50" y="105" width="45" height="45" rx="4" fill="#e2e8f0" opacity="0.3"/>
+    <rect x="150" y="105" width="45" height="45" rx="4" fill="#e2e8f0" opacity="0.35"/>
+    <rect x="200" y="105" width="45" height="45" rx="4" fill="#e2e8f0" opacity="0.4"/>
+    <rect x="250" y="105" width="45" height="45" rx="4" fill="#e2e8f0" opacity="0.3"/>
+    <!-- Row 3 off-diag -->
+    <rect x="0" y="155" width="45" height="45" rx="4" fill="#e2e8f0" opacity="0.3"/>
+    <rect x="50" y="155" width="45" height="45" rx="4" fill="#e2e8f0" opacity="0.4"/>
+    <rect x="100" y="155" width="45" height="45" rx="4" fill="#e2e8f0" opacity="0.3"/>
+    <rect x="200" y="155" width="45" height="45" rx="4" fill="#e2e8f0" opacity="0.35"/>
+    <rect x="250" y="155" width="45" height="45" rx="4" fill="#e2e8f0" opacity="0.4"/>
+    <!-- Row 4 off-diag -->
+    <rect x="0" y="205" width="45" height="45" rx="4" fill="#e2e8f0" opacity="0.4"/>
+    <rect x="50" y="205" width="45" height="45" rx="4" fill="#e2e8f0" opacity="0.3"/>
+    <rect x="100" y="205" width="45" height="45" rx="4" fill="#e2e8f0" opacity="0.4"/>
+    <rect x="150" y="205" width="45" height="45" rx="4" fill="#e2e8f0" opacity="0.3"/>
+    <rect x="250" y="205" width="45" height="45" rx="4" fill="#e2e8f0" opacity="0.35"/>
+    <!-- Row 5 off-diag -->
+    <rect x="0" y="255" width="45" height="45" rx="4" fill="#e2e8f0" opacity="0.35"/>
+    <rect x="50" y="255" width="45" height="45" rx="4" fill="#e2e8f0" opacity="0.4"/>
+    <rect x="100" y="255" width="45" height="45" rx="4" fill="#e2e8f0" opacity="0.3"/>
+    <rect x="150" y="255" width="45" height="45" rx="4" fill="#e2e8f0" opacity="0.4"/>
+    <rect x="200" y="255" width="45" height="45" rx="4" fill="#e2e8f0" opacity="0.3"/>
+
+    <!-- DIAGONAL: animated glow-up -->
+    <rect x="0" y="5" width="45" height="45" rx="4" fill="#3B82F6" opacity="0.15">
+      <animate attributeName="opacity" values="0.15;0.85;0.85;0.15" dur="7s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="50" y="55" width="45" height="45" rx="4" fill="#3B82F6" opacity="0.15">
+      <animate attributeName="opacity" values="0.15;0.15;0.85;0.85;0.15" dur="7s" begin="0.3s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="100" y="105" width="45" height="45" rx="4" fill="#3B82F6" opacity="0.15">
+      <animate attributeName="opacity" values="0.15;0.15;0.85;0.85;0.15" dur="7s" begin="0.6s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="150" y="155" width="45" height="45" rx="4" fill="#8B5CF6" opacity="0.15">
+      <animate attributeName="opacity" values="0.15;0.15;0.85;0.85;0.15" dur="7s" begin="0.9s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="200" y="205" width="45" height="45" rx="4" fill="#8B5CF6" opacity="0.15">
+      <animate attributeName="opacity" values="0.15;0.15;0.85;0.85;0.15" dur="7s" begin="1.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="250" y="255" width="45" height="45" rx="4" fill="#8B5CF6" opacity="0.15">
+      <animate attributeName="opacity" values="0.15;0.15;0.85;0.85;0.15" dur="7s" begin="1.5s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- Diagonal checkmarks appearing -->
+    <text x="22" y="34" text-anchor="middle" fill="#fff" font-family="ui-sans-serif, sans-serif" font-size="16" font-weight="700" opacity="0">✓
+      <animate attributeName="opacity" values="0;0;1;1;0" dur="7s" repeatCount="indefinite"/>
+    </text>
+    <text x="72" y="84" text-anchor="middle" fill="#fff" font-family="ui-sans-serif, sans-serif" font-size="16" font-weight="700" opacity="0">✓
+      <animate attributeName="opacity" values="0;0;1;1;0" dur="7s" begin="0.3s" repeatCount="indefinite"/>
+    </text>
+    <text x="122" y="134" text-anchor="middle" fill="#fff" font-family="ui-sans-serif, sans-serif" font-size="16" font-weight="700" opacity="0">✓
+      <animate attributeName="opacity" values="0;0;1;1;0" dur="7s" begin="0.6s" repeatCount="indefinite"/>
+    </text>
+    <text x="172" y="184" text-anchor="middle" fill="#fff" font-family="ui-sans-serif, sans-serif" font-size="16" font-weight="700" opacity="0">✓
+      <animate attributeName="opacity" values="0;0;1;1;0" dur="7s" begin="0.9s" repeatCount="indefinite"/>
+    </text>
+    <text x="222" y="234" text-anchor="middle" fill="#fff" font-family="ui-sans-serif, sans-serif" font-size="16" font-weight="700" opacity="0">✓
+      <animate attributeName="opacity" values="0;0;1;1;0" dur="7s" begin="1.2s" repeatCount="indefinite"/>
+    </text>
+    <text x="272" y="284" text-anchor="middle" fill="#fff" font-family="ui-sans-serif, sans-serif" font-size="16" font-weight="700" opacity="0">✓
+      <animate attributeName="opacity" values="0;0;1;1;0" dur="7s" begin="1.5s" repeatCount="indefinite"/>
+    </text>
+  </g>
+
+  <!-- Caption -->
+  <text x="200" y="395" text-anchor="middle" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9">Training maximizes diagonal (matching pairs) and minimizes off-diagonal</text>
+</svg>
