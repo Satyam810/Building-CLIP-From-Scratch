@@ -11,8 +11,8 @@ Supported datasets:
 
 import torch
 from torch.utils.data import Dataset, DataLoader
+import torchvision.datasets as tv_datasets
 import torchvision.transforms as T
-from datasets import load_dataset
 from clip.tokenizer import tokenize
 from typing import Dict
 
@@ -70,25 +70,23 @@ class FashionMNISTDataset(Dataset):
     derived from its integer class label (e.g. 0 → "An image of a t-shirt/top").
     """
 
-    def __init__(self, train: bool = True, max_seq_length: int = 32) -> None:
-        self.dataset = load_dataset("fashion_mnist")
-        self.split = "train" if train else "test"
+    def __init__(self, train: bool = True, max_seq_length: int = 32, root: str = "./data") -> None:
         self.max_seq_length = max_seq_length
         self.captions = FASHION_MNIST_CAPTIONS
         self.class_names = FASHION_MNIST_CLASSES
         self.transform = T.Compose([T.ToTensor()])
+        self.dataset = tv_datasets.FashionMNIST(
+            root=root, train=train, download=True, transform=self.transform
+        )
 
     def __len__(self) -> int:
-        return self.dataset.num_rows[self.split]
+        return len(self.dataset)
 
     def __getitem__(self, idx: int) -> Dict[str, torch.Tensor]:
-        item = self.dataset[self.split][idx]
-
-        # Image → tensor
-        img = self.transform(item["image"])
+        img, label = self.dataset[idx]
 
         # Caption → tokens + 1-D mask
-        caption_text = self.captions[item["label"]]
+        caption_text = self.captions[label]
         tokens, mask = tokenize(caption_text, max_seq_length=self.max_seq_length)
 
         # Expand mask to 2-D for multi-head attention: (seq,) → (seq, seq)
@@ -98,7 +96,7 @@ class FashionMNISTDataset(Dataset):
             "image": img,
             "caption": tokens,
             "mask": mask_2d,
-            "label": item["label"],
+            "label": label,
         }
 
 
@@ -113,9 +111,7 @@ class CIFAR10Dataset(Dataset):
     (e.g. 0 → "An image of an airplane").
     """
 
-    def __init__(self, train: bool = True, max_seq_length: int = 32) -> None:
-        self.dataset = load_dataset("cifar10")
-        self.split = "train" if train else "test"
+    def __init__(self, train: bool = True, max_seq_length: int = 32, root: str = "./data") -> None:
         self.max_seq_length = max_seq_length
         self.captions = CIFAR10_CAPTIONS
         self.class_names = CIFAR10_CLASSES
@@ -126,18 +122,18 @@ class CIFAR10Dataset(Dataset):
                 std=[0.2470, 0.2435, 0.2616],
             ),
         ])
+        self.dataset = tv_datasets.CIFAR10(
+            root=root, train=train, download=True, transform=self.transform
+        )
 
     def __len__(self) -> int:
-        return self.dataset.num_rows[self.split]
+        return len(self.dataset)
 
     def __getitem__(self, idx: int) -> Dict[str, torch.Tensor]:
-        item = self.dataset[self.split][idx]
-
-        # Image → tensor (CIFAR-10 uses "img" key)
-        img = self.transform(item["img"])
+        img, label = self.dataset[idx]
 
         # Caption → tokens + 1-D mask
-        caption_text = self.captions[item["label"]]
+        caption_text = self.captions[label]
         tokens, mask = tokenize(caption_text, max_seq_length=self.max_seq_length)
 
         # Expand mask to 2-D
@@ -147,7 +143,7 @@ class CIFAR10Dataset(Dataset):
             "image": img,
             "caption": tokens,
             "mask": mask_2d,
-            "label": item["label"],
+            "label": label,
         }
 
 
