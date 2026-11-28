@@ -26,7 +26,10 @@ I wrote a [step-by-step article on Medium](https://medium.com/@satyamvatsa810/bu
 
 <div align="center">
 
-<img src="assets/similarity-matrix.svg" alt="Animated similarity matrix — diagonal lights up as image-text pairs align during training" width="380">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/similarity-matrix-dark.svg">
+  <img src="assets/similarity-matrix-light.svg" alt="Animated similarity matrix — diagonal lights up as image-text pairs align during training" width="400">
+</picture>
 
 </div>
 
