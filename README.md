@@ -180,34 +180,58 @@ loss_i = F.relu(neg_i - pos + margin).mean()
 
 All three losses are in [`clip/losses.py`](clip/losses.py) — each under 30 lines.
 
+<div align="center">
+  <img src="assets/plots/loss_curves_overlay.png" alt="Training loss curves comparing InfoNCE, SigLIP, and Triplet on FashionMNIST" width="700">
+</div>
+
 ---
 
 ## Results
 
-> **Experiments are running on Google Colab (Tesla T4).** Real numbers will appear here as soon as the runs complete. I don't put fake metrics in READMEs.
+All benchmarks below were run on a single NVIDIA Tesla T4 GPU via [notebooks/CLIP_Research_Experiments.ipynb](notebooks/CLIP_Research_Experiments.ipynb). Every number and plot comes directly from those runs.
 
 ### Model Scaling (FashionMNIST, InfoNCE)
 
-| Preset | Total Params | Image Encoder | Text Encoder | Top-1 Acc | Top-5 Acc | R@1 |
-|--------|-------------|---------------|-------------|-----------|-----------|-----|
-| `tiny` | 65,453 | 5,355 | 60,096 | *running* | *running* | *running* |
-| `small` | 339,250 | 118,704 | 220,544 | *running* | *running* | *running* |
-| `base` | 2,451,842 | 1,212,800 | 1,239,040 | *running* | *running* | *running* |
+| Preset | Total Params | Image Encoder | Text Encoder | Top-1 Acc | Top-5 Acc | R@1 | Train Time |
+|--------|-------------|---------------|-------------|-----------|-----------|-----|------------|
+| `tiny` | 65,453 | 5,355 | 60,096 | **84.18%** | 99.58% | 84.18% | 476s |
+| `small` | 339,250 | 118,704 | 220,544 | **88.55%** | 99.86% | 88.55% | 919s |
+| `base` | 2,451,842 | 1,212,800 | 1,239,040 | **88.98%** | 99.67% | 88.98% | 1,755s |
+
+<div align="center">
+  <img src="assets/plots/ablation_results.png" alt="Model size ablation results on FashionMNIST" width="48%">
+  <img src="assets/plots/scaling_curve.png" alt="Parameter count vs zero-shot Top-1 accuracy scaling curve" width="48%">
+</div>
 
 ### Loss Function Comparison (FashionMNIST, `small` preset)
 
-| Loss | Top-1 Acc | Top-5 Acc | Final Train Loss |
-|------|-----------|-----------|-----------------|
-| InfoNCE | *running* | *running* | *running* |
-| SigLIP | *running* | *running* | *running* |
-| Triplet | *running* | *running* | *running* |
+| Loss | Top-1 Acc | Top-5 Acc | R@1 | Final Train Loss | Train Time |
+|------|-----------|-----------|-----|-----------------|------------|
+| **InfoNCE** | **88.59%** | 99.77% | 88.59% | 2.8019 | 912s |
+| **SigLIP** | **88.14%** | 99.73% | 88.14% | 3.8453 | 903s |
+| **Triplet** | 27.18% | 82.49% | 27.15% | 0.2000 | 907s |
 
-### CIFAR-10 Generalization
+<div align="center">
+  <img src="assets/plots/loss_comparison_accuracy.png" alt="Zero-shot accuracy comparison across InfoNCE, SigLIP, and Triplet" width="600">
+</div>
 
-| Preset | Total Params | Top-1 Acc | Top-5 Acc |
-|--------|-------------|-----------|-----------|
-| `cifar10_small` | 346,114 | *running* | *running* |
-| `cifar10_base` | 2,470,146 | *running* | *running* |
+### CIFAR-10 Generalization (InfoNCE)
+
+| Preset | Total Params | Top-1 Acc | Top-5 Acc | R@1 | Train Time |
+|--------|-------------|-----------|-----------|-----|------------|
+| `cifar10_small` | 346,114 | **58.78%** | 94.63% | 58.78% | 1,144s |
+| `cifar10_base` | 2,470,146 | **61.08%** | 94.89% | 61.08% | 1,955s |
+
+<div align="center">
+  <img src="assets/plots/cifar10_base_tsne.png" alt="t-SNE projection of CIFAR-10 base image embeddings" width="48%">
+  <img src="assets/plots/cifar10_base_similarity_matrix.png" alt="Image-text cosine similarity matrix on CIFAR-10 base" width="48%">
+</div>
+
+### What I learned from the runs
+
+- **Scaling saturates fast on FashionMNIST:** Going from `tiny` (65K params) to `small` (339K params) added +4.37% Top-1 accuracy (84.18% → 88.55%), while jumping 7× further to `base` (2.45M params) only added +0.43% (88.98%). For 28×28 grayscale images, `small` hits the sweet spot.
+- **Triplet collapsed to the margin:** `small_triplet` stalled right at `loss = 0.2000` (the exact margin $m = 0.2$) and reached only 27.18% Top-1. Online hardest-negative mining without semi-hard filtering or a temperature scale caused embeddings to collapse early, whereas InfoNCE (88.59%) and SigLIP (88.14%) converged reliably within 0.45% of each other.
+- **RGB natural images need more than fixed captions:** Without data augmentation or diverse prompt templates, `cifar10_base` reaches 61.08% Top-1 (94.89% Top-5), and the t-SNE plot shows clear separation for distinct classes (`ship`, `airplane`) with tighter overlap between visually similar ones (`cat`, `dog`).
 
 ---
 
@@ -315,7 +339,7 @@ The test suite covers: tokenizer encode/decode round-trips, sequence truncation 
 
 ## Roadmap
 
-- [ ] Add results from Colab experiments (tables and figures)
+- [x] Add results from Colab experiments (tables and figures)
 - [ ] Learning rate scheduler (cosine annealing with warmup)
 - [ ] Mixed-precision training (`torch.cuda.amp`)
 - [ ] Flickr8k / COCO Captions support

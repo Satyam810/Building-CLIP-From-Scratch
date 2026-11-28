@@ -48,35 +48,36 @@ or interactively in Google Colab via `notebooks/CLIP_Research_Experiments.ipynb`
 
 ---
 
-## 4. Results Template *(Populate After Running Colab Suite)*
+## 4. Results *(NVIDIA Tesla T4)*
 
 ### 4.1 Model Scaling & Ablation (FashionMNIST, InfoNCE)
 | Model | Parameters | Top-1 Acc (%) | Top-5 Acc (%) | R@1 (%) | Training Time (s) |
 |-------|------------|---------------|---------------|---------|-------------------|
-| `tiny` | 65,453 | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
-| `small` | 339,250 | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
-| `base` | 2,451,842 | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
+| `tiny` | 65,453 | 84.18 | 99.58 | 84.18 | 476 |
+| `small` | 339,250 | 88.55 | 99.86 | 88.55 | 919 |
+| `base` | 2,451,842 | 88.98 | 99.67 | 88.98 | 1,755 |
 
 ### 4.2 Contrastive Loss Comparison (FashionMNIST, `small`)
 | Loss Function | Top-1 Acc (%) | Top-5 Acc (%) | Final Train Loss |
 |---------------|---------------|---------------|------------------|
-| InfoNCE | _TBD_ | _TBD_ | _TBD_ |
-| SigLIP | _TBD_ | _TBD_ | _TBD_ |
-| Triplet | _TBD_ | _TBD_ | _TBD_ |
+| InfoNCE | 88.59 | 99.77 | 2.8019 |
+| SigLIP | 88.14 | 99.73 | 3.8453 |
+| Triplet | 27.18 | 82.49 | 0.2000 |
 
 ### 4.3 Generalization to RGB Natural Images (CIFAR-10)
 | Model | Loss | Top-1 Acc (%) | Top-5 Acc (%) |
 |-------|------|---------------|---------------|
-| `cifar10_small` | InfoNCE | _TBD_ | _TBD_ |
-| `cifar10_base` | InfoNCE | _TBD_ | _TBD_ |
+| `cifar10_small` | InfoNCE | 58.78 | 94.63 |
+| `cifar10_base` | InfoNCE | 61.08 | 94.89 |
 
 ---
 
 ## 5. Qualitative Analysis & Figures
 
-Generated automatically by `evaluate.py --visualize` and `run_experiments.py`:
-- `training_loss.png` — Convergence behavior across epochs
-- `loss_curves_overlay.png` — InfoNCE vs. SigLIP vs. Triplet convergence
-- `scaling_curve.png` — Log-parameter count vs. Top-1 accuracy
-- `tsne_images.png` — 2D t-SNE projection of learned image embeddings
-- `similarity_matrix.png` — Image–text cosine similarity heatmap across classes
+Generated automatically by `evaluate.py --visualize` and `run_experiments.py` (saved in [`assets/plots/`](../assets/plots/)):
+- [`loss_curves_overlay.png`](../assets/plots/loss_curves_overlay.png) — InfoNCE vs. SigLIP vs. Triplet convergence
+- [`ablation_results.png`](../assets/plots/ablation_results.png) — Model size ablation bar chart
+- [`scaling_curve.png`](../assets/plots/scaling_curve.png) — Log-parameter count vs. Top-1 accuracy
+- [`loss_comparison_accuracy.png`](../assets/plots/loss_comparison_accuracy.png) — Loss function Top-1 accuracy comparison
+- [`cifar10_base_tsne.png`](../assets/plots/cifar10_base_tsne.png) — 2D t-SNE projection of learned CIFAR-10 image embeddings
+- [`cifar10_base_similarity_matrix.png`](../assets/plots/cifar10_base_similarity_matrix.png) — Image–text cosine similarity heatmap across CIFAR-10 classes
