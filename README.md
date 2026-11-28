@@ -56,9 +56,9 @@ All three contrastive objectives share the same training loop in [`clip/losses.p
 
 | Objective | Formulation | Key Property |
 |---|---|---|
-| **InfoNCE** ([Radford et al., 2021](https://arxiv.org/abs/2103.00020)) | $\mathcal{L}_{\text{InfoNCE}} = \frac{1}{2}\left[\text{CE}(\mathbf{S} e^\tau, \mathbf{y}) + \text{CE}(\mathbf{S}^T e^\tau, \mathbf{y})\right]$ | Symmetric batch softmax; learnable temperature $\tau$ |
-| **SigLIP** ([Zhai et al., 2023](https://arxiv.org/abs/2303.15343)) | $\mathcal{L}_{\text{SigLIP}} = -\frac{1}{N}\sum_{i,j}\log\sigma\bigl(y_{ij}(s_{ij} e^\tau + b)\bigr)$ | Pairwise binary loss ($y_{ij} \in \{+1,-1\}$); no global softmax |
-| **Triplet** | $\mathcal{L}_{\text{Triplet}} = \text{ReLU}\bigl(\text{sim}_{\text{hard-neg}} - \text{sim}_{\text{pos}} + m\bigr)$ | Online hardest-negative mining with margin $m = 0.2$ |
+| **InfoNCE** ([Radford et al., 2021](https://arxiv.org/abs/2103.00020)) | $`\mathcal{L}_{\text{InfoNCE}} = \frac{1}{2}\left[\text{CE}(\mathbf{S} e^\tau, \mathbf{y}) + \text{CE}(\mathbf{S}^T e^\tau, \mathbf{y})\right]`$ | Symmetric batch softmax; learnable temperature $`\tau`$ |
+| **SigLIP** ([Zhai et al., 2023](https://arxiv.org/abs/2303.15343)) | $`\mathcal{L}_{\text{SigLIP}} = -\frac{1}{N}\sum_{i,j}\log\sigma\bigl(y_{ij}(s_{ij} e^\tau + b)\bigr)`$ | Pairwise binary loss ($`y_{ij} \in \{+1,-1\}`$); no global softmax |
+| **Triplet** | $`\mathcal{L}_{\text{Triplet}} = \text{ReLU}\bigl(\text{sim}_{\text{hard-neg}} - \text{sim}_{\text{pos}} + m\bigr)`$ | Online hardest-negative mining with margin $`m = 0.2`$ |
 
 <div align="center">
   <img src="assets/plots/loss_curves_overlay.png" alt="Training loss curves comparing InfoNCE, SigLIP, and Triplet on FashionMNIST" width="680">
