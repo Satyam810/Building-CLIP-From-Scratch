@@ -141,7 +141,9 @@ This repo implements three objectives under the same training loop so you can co
 
 The loss from [Radford et al., 2021](https://arxiv.org/abs/2103.00020). Symmetric softmax cross-entropy over the similarity matrix:
 
-$$\mathcal{L}_{\text{InfoNCE}} = \frac{1}{2}\left[\text{CE}(\mathbf{S} \cdot e^\tau,\; \mathbf{y}) + \text{CE}(\mathbf{S}^T \cdot e^\tau,\; \mathbf{y})\right]$$
+$$
+\mathcal{L}_{\text{InfoNCE}} = \frac{1}{2}\left[\text{CE}(\mathbf{S} \cdot e^\tau, \mathbf{y}) + \text{CE}(\mathbf{S}^T \cdot e^\tau, \mathbf{y})\right]
+$$
 
 where $\mathbf{S}_{ij} = \mathbf{I}_i \cdot \mathbf{T}_j$ and $\mathbf{y} = [0, 1, \ldots, N{-}1]$.
 
@@ -156,7 +158,9 @@ loss = (F.cross_entropy(logits, labels) + F.cross_entropy(logits.T, labels)) / 2
 
 From [Zhai et al., 2023](https://arxiv.org/abs/2303.15343). Each pair is an independent binary classification — no global softmax over the batch. This makes it scale better for distributed training:
 
-$$\mathcal{L}_{\text{SigLIP}} = -\frac{1}{N} \sum_{i,j} \log\sigma\!\bigl(y_{ij} \cdot (s_{ij} \cdot e^\tau + b)\bigr)$$
+$$
+\mathcal{L}_{\text{SigLIP}} = -\frac{1}{N} \sum_{i,j} \log\sigma\bigl(y_{ij} \cdot (s_{ij} \cdot e^\tau + b)\bigr)
+$$
 
 where $y_{ij} = +1$ on diagonal, $-1$ elsewhere.
 
@@ -170,7 +174,9 @@ loss = -F.logsigmoid(labels * logits).sum() / n
 
 A metric-learning baseline. For each positive pair, finds the hardest in-batch negative and enforces a margin:
 
-$$\mathcal{L}_{\text{Triplet}} = \text{ReLU}\bigl(\text{sim}_{\text{hard\_neg}} - \text{sim}_{\text{pos}} + m\bigr), \quad m = 0.2$$
+$$
+\mathcal{L}_{\text{Triplet}} = \text{ReLU}\bigl(\text{sim}_{\text{hard-neg}} - \text{sim}_{\text{pos}} + m\bigr), \quad m = 0.2
+$$
 
 ```python
 # clip/losses.py
