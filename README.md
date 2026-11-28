@@ -26,10 +26,7 @@ I wrote a [step-by-step article on Medium](https://medium.com/@satyamvatsa810/bu
 
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/similarity-matrix-dark.svg">
-  <img src="assets/similarity-matrix-light.svg" alt="Animated similarity matrix — diagonal lights up as image-text pairs align during training" width="400">
-</picture>
+<img src="assets/clip_alignment_demo.gif" alt="Real CLIP training alignment on FashionMNIST — 6 test images vs 6 text prompts from Epoch 0 to Epoch 6" width="640">
 
 </div>
 
