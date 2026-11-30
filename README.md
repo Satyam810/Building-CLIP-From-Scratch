@@ -8,7 +8,7 @@
 
 <br/>
 
-I wrote a [step-by-step article on Medium](https://medium.com/@satyamvatsa810/building-clip-from-scratch-with-pytorch-a-step-by-step-guide-to-vision-language-models-56adba1c4112) explaining every line of this implementation. This repo is the code behind that post.
+I wrote a [step-by-step article on Medium](https://medium.com/@satyamvatsa810/building-clip-from-scratch-with-pytorch-a-step-by-step-guide-to-vision-language-models-56adba1c4112) explaining every line of this implementation.
 
 <br/>
 
